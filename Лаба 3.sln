@@ -2,9 +2,9 @@
 # Visual Studio Version 17
 VisualStudioVersion = 17.14.36518.9
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardGame", "GameCard\CardGame.csproj", "{03B29730-A4E9-4549-ABC9-124FF4335DFE}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardGame", "CardGame\CardGame.csproj", "{03B29730-A4E9-4549-ABC9-124FF4335DFE}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardGane.Tests", "GameCard.Tests\CardGane.Tests.csproj", "{DA9D6071-362B-4DCB-9344-F20F19161896}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CardGame.Tests", "CardGame.Tests\CardGame.Tests.csproj", "{DA9D6071-362B-4DCB-9344-F20F19161896}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

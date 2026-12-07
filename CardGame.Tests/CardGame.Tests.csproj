@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\GameCard\CardGame.csproj" />
+    <ProjectReference Include="..\CardGame\CardGame.csproj" />
   </ItemGroup>
 
   <ItemGroup>

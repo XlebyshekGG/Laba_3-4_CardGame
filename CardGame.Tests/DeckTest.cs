@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace CardGane.Tests
+namespace CardGame.Tests
 {
     [TestClass]
     public class DeckTests
