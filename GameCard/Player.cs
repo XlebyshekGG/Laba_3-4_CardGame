@@ -36,6 +36,7 @@ namespace CardGame
             Board = new List<Creature>();
         }
 
+        [JsonConstructor]
         public Player(string name, int health, int maxHealth, Deck deck,
             List<ICard> hand, List<Creature> board)
         {

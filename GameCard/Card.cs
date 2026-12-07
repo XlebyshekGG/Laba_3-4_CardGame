@@ -11,8 +11,10 @@ namespace CardGame
     {
         public string Name { get; private set; }
 
+        [JsonInclude]
         public List<IEffect> Effects { get; private set; }
 
+        [JsonConstructor]
         public Card(string name, List<IEffect> effects)
         {
             if (string.IsNullOrWhiteSpace(name))

@@ -9,6 +9,7 @@ namespace CardGame
 {
     public class Deck
     {
+        [JsonInclude]
         public List<ICard> Cards { get; private set; }
 
         public Deck()

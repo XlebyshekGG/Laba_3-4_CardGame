@@ -11,16 +11,22 @@ namespace CardGame
     {
         public const int CardsInStartingHand = 3;
 
+        [JsonInclude]
         public List<Player> Players { get; private set; }
 
+        [JsonInclude]
         public int CurrentIndex { get; private set; }
 
+        [JsonInclude]
         public bool CardPlayed { get; private set; }
 
+        [JsonInclude]
         public bool TurnHadAction { get; private set; }
 
+        [JsonInclude]
         public int IdleTurns { get; private set; }
 
+        [JsonIgnore]
         public Player CurrentPlayer
         {
             get { return Players[CurrentIndex]; }
@@ -45,6 +51,7 @@ namespace CardGame
             IdleTurns = 0;
         }
 
+        [JsonConstructor]
         public Game(List<Player> players, int currentIndex, bool cardPlayed,
             bool turnHadAction, int idleTurns)
         {

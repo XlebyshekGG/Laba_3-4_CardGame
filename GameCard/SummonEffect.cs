@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace CardGame
 {
@@ -12,6 +13,7 @@ namespace CardGame
         public int Attack { get; private set; }
         public int Health { get; private set; }
 
+        [JsonConstructor]
         public SummonEffect(string name, int attack, int health)
         {
             if (string.IsNullOrWhiteSpace(name))

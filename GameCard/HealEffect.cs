@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Text.Json.Serialization;
 
 namespace CardGame
 {
@@ -10,6 +11,7 @@ namespace CardGame
     {
         public int Amount { get; private set; }
 
+        [JsonConstructor]
         public HealEffect(int amount)
         {
             if (amount < 0)
