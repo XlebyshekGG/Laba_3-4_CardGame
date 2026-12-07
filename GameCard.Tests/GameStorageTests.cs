@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace CardGane.Tests
@@ -73,7 +74,7 @@ namespace CardGane.Tests
         {
             string path = CreatePath();
 
-            Assert.Throws<FileNotFoundException>(() => GameStorage.Load(path));
+            Assert.ThrowsException<FileNotFoundException>(() => GameStorage.Load(path));
         }
 
         [TestMethod]
@@ -84,7 +85,7 @@ namespace CardGane.Tests
             {
                 File.WriteAllText(path, "{ это не JSON");
 
-                Assert.Throws<JsonException>(() => GameStorage.Load(path));
+                Assert.ThrowsException<JsonException>(() => GameStorage.Load(path));
             }
             finally
             {
@@ -104,7 +105,7 @@ namespace CardGane.Tests
                 json = json.Replace("\"CurrentIndex\": 0", "\"CurrentIndex\": 5");
                 File.WriteAllText(path, json);
 
-                Assert.Throws<InvalidOperationException>(() => GameStorage.Load(path));
+                Assert.ThrowsException<InvalidOperationException>(() => GameStorage.Load(path));
             }
             finally
             {
