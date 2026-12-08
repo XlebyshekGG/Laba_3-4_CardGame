@@ -7,6 +7,7 @@ using System.Text.Json.Serialization;
 
 namespace CardGame
 {
+    // Хранит характеристики существа, которое появится у владельца карты
     public class SummonEffect : IEffect
     {
         public string Name { get; private set; }
@@ -33,6 +34,7 @@ namespace CardGame
 
         public void Apply(IPlayer owner, IPlayer opponent)
         {
+            // Каждый призыв создаёт отдельное существо со своим здоровьем
             Creature creature = new Creature(Name, Attack, Health);
             owner.Summon(creature);
         }

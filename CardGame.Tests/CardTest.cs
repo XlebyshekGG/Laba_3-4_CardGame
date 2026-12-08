@@ -11,6 +11,7 @@ namespace CardGame.Tests
     [TestClass]
     public class CardTests
     {
+        // Проверяет, что карта Лучника призывает существо владельцу и наносит 1 урон противнику
         [TestMethod]
         public void CardPlaysAllEffectsInOrderTest()
         {
@@ -25,6 +26,7 @@ namespace CardGame.Tests
             Assert.AreEqual(1, opponent.DamageTaken);
         }
 
+        // Проверяет, что огненный шар наносит урон только противнику
         [TestMethod]
         public void FireballDamagesOpponentOnlyTest()
         {
@@ -39,6 +41,7 @@ namespace CardGame.Tests
             Assert.AreEqual(0, owner.Creatures.Count);
         }
 
+        // Проверяет, что в списке эффектов Лучника сначала стоит призыв, а затем урон
         [TestMethod]
         public void CardKeepsItsEffectsTest()
         {
@@ -49,6 +52,7 @@ namespace CardGame.Tests
             Assert.IsInstanceOfType(card.Effects[1], typeof(DamageEffect));
         }
 
+        // Проверяет, что розыгрыш карты без эффектов не вызывает призыв или урон
         [TestMethod]
         public void EmptyCardDoesNothingTest()
         {

@@ -10,6 +10,7 @@ namespace CardGame.Tests
     [TestClass]
     public class EffectTests
     {
+        // Проверяет, что эффект наносит 3 урона противнику
         [TestMethod]
         public void DamageEffectTest()
         {
@@ -23,6 +24,7 @@ namespace CardGame.Tests
             Assert.AreEqual(0, owner.DamageTaken);
         }
 
+        // Проверяет, что эффект лечит владельца карты на 3 единицы
         [TestMethod]
         public void HealEffectTest()
         {
@@ -36,6 +38,7 @@ namespace CardGame.Tests
             Assert.AreEqual(0, opponent.Healed);
         }
 
+        // Проверяет, что усиление прибавляет гоблину атаку и здоровье
         [TestMethod]
         public void BuffEffectTest()
         {
@@ -50,6 +53,7 @@ namespace CardGame.Tests
             Assert.AreEqual(4, owner.Creatures[0].Health);
         }
 
+        // Проверяет, что эффект усиления оставляет пустой стол пустым
         [TestMethod]
         public void BuffEffectOnEmptyBoardTest()
         {
@@ -62,6 +66,7 @@ namespace CardGame.Tests
             Assert.AreEqual(0, owner.Creatures.Count);
         }
 
+        // Проверяет, что призыв добавляет владельцу рыцаря с заданными характеристиками
         [TestMethod]
         public void SummonEffectTest()
         {
@@ -77,6 +82,7 @@ namespace CardGame.Tests
             Assert.AreEqual(5, owner.Creatures[0].Health);
         }
 
+        // Проверяет, что два призыва создают отдельных существ с независимым здоровьем
         [TestMethod]
         public void TwoSummonsCreateDifferentCreaturesTest()
         {
@@ -94,6 +100,7 @@ namespace CardGame.Tests
             Assert.AreEqual(3, owner.Creatures[1].Health);
         }
     }
+    // Записывает вызовы эффектов для проверки без запуска партии
     internal class FakePlayer : IPlayer
     {
         public int DamageTaken { get; private set; }

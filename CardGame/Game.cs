@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Хранит состояние партии и проверяет правила при каждом игровом действии
     public class Game
     {
         public const int CardsInStartingHand = 3;
@@ -23,6 +24,7 @@ namespace CardGame
         [JsonInclude]
         public bool TurnHadAction { get; private set; }
 
+        // Считает ходы подряд без розыгрыша карты и без атак
         [JsonInclude]
         public int IdleTurns { get; private set; }
 
@@ -51,6 +53,7 @@ namespace CardGame
             IdleTurns = 0;
         }
 
+        // Восстанавливаем сохранённый ход и его флаги без повторной раздачи карт
         [JsonConstructor]
         public Game(List<Player> players, int currentIndex, bool cardPlayed,
             bool turnHadAction, int idleTurns)
@@ -67,6 +70,7 @@ namespace CardGame
             IdleTurns = idleTurns;
         }
 
+        // Раздаём стартовые руки, затем первый игрок берёт карту за начало хода
         public void Start()
         {
             if (Players.Count != 2)
@@ -105,6 +109,7 @@ namespace CardGame
                 throw new ArgumentOutOfRangeException(nameof(handIndex), "В руке нет карты с таким номером.");
             }
 
+            // После проверок убираем карту из руки и применяем её эффекты
             ICard card = current.Hand[handIndex];
             current.Hand.RemoveAt(handIndex);
             card.Play(current, Opponent);
@@ -134,6 +139,7 @@ namespace CardGame
                 throw new InvalidOperationException("Нельзя атаковать погибшее существо.");
             }
 
+            // Оба существа наносят урон в этом бою, даже если одно из них погибнет
             int attackerDamage = attacker.Attack;
             int targetDamage = target.Attack;
 
@@ -154,6 +160,7 @@ namespace CardGame
             Creature attacker = GetReadyAttacker(attackerIndex);
             Player opponent = Opponent;
 
+            // Существа на столе защищают героя от прямой атаки существа
             if (opponent.Board.Count > 0)
             {
                 throw new InvalidOperationException("Сначала нужно уничтожить всех существ противника.");
@@ -189,6 +196,7 @@ namespace CardGame
             BeginTurn();
         }
 
+        // Возвращаем имя победителя, «Ничья» или null, пока партия продолжается
         public string? GetResult()
         {
             bool firstDead = !Players[0].IsAlive();
@@ -216,6 +224,7 @@ namespace CardGame
 
             return null;
         }
+        // Проверяем основные данные восстановленной партии перед продолжением игры
         public void Validate()
         {
             if (Players == null || Players.Count != 2)
@@ -260,6 +269,7 @@ namespace CardGame
             }
         }
 
+        // В начале хода обновляем атаки существ активного игрока и даём ему взять карту
         private void BeginTurn()
         {
             CurrentPlayer.ResetAttacks();
@@ -278,6 +288,7 @@ namespace CardGame
             }
         }
 
+        // Общая проверка атакующего для боя с существом и для атаки героя
         private Creature GetReadyAttacker(int index)
         {
             Player current = CurrentPlayer;

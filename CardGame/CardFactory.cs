@@ -6,12 +6,14 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Собирает готовые карты из эффектов, задавая параметры каждой карты
     public static class CardFactory
     {
         public static List<ICard> CreateStartingDeck()
         {
             List<ICard> cards = new List<ICard>();
 
+            // По два экземпляра каждой из шести карт дают колоду из 12 карт
             for (int copy = 1; copy <= 2; copy++)
             {
                 cards.Add(CreateGoblin());
@@ -60,6 +62,7 @@ namespace CardGame
             return new Card("Усиление", effects);
         }
 
+        // Лучник сначала выходит на стол, затем отдельный эффект наносит 1 урон герою противника
         public static Card CreateArcher()
         {
             List<IEffect> effects = new List<IEffect>();

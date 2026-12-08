@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Порядок списка задаёт порядок взятия карт после сохранения и загрузки
     public class Deck
     {
         [JsonInclude]
@@ -31,6 +32,7 @@ namespace CardGame
         {
             get { return Cards.Count == 0; }
         }
+        // Возвращает первую карту списка и удаляет её из колоды
         public ICard? Draw()
         {
             if (Cards.Count == 0)
@@ -49,6 +51,7 @@ namespace CardGame
                 throw new ArgumentNullException(nameof(random));
             }
 
+            // Перемешивает колоду, выбирая для каждой позиции карту из оставшегося диапазона
             for (int i = Cards.Count - 1; i > 0; i--)
             {
                 int j = random.Next(i + 1);

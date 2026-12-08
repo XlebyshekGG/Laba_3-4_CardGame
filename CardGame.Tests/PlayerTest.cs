@@ -10,6 +10,7 @@ namespace CardGame.Tests
     [TestClass]
     public class PlayerTests
     {
+        // Проверяет перенос верхней карты из колоды в руку
         [TestMethod]
         public void DrawCardMovesCardToHandTest()
         {
@@ -23,6 +24,7 @@ namespace CardGame.Tests
             Assert.AreEqual("Гоблин", player.Hand[0].Name);
         }
 
+        // Проверяет, что из пустой колоды нельзя взять карту
         [TestMethod]
         public void DrawCardFromEmptyDeckTest()
         {
@@ -34,6 +36,7 @@ namespace CardGame.Tests
             Assert.AreEqual(0, player.Hand.Count);
         }
 
+        // Проверяет, что смертельный урон оставляет герою ноль здоровья
         [TestMethod]
         public void DamageDoesNotGoBelowZeroTest()
         {
@@ -44,6 +47,7 @@ namespace CardGame.Tests
             Assert.IsFalse(player.IsAlive());
         }
 
+        // Проверяет, что лечение не поднимает здоровье героя выше максимума
         [TestMethod]
         public void HealDoesNotExceedMaxTest()
         {
@@ -54,6 +58,7 @@ namespace CardGame.Tests
             Assert.AreEqual(Player.StartHealth, player.Health);
         }
 
+        // Проверяет, что со стола удаляется погибший гоблин и остаётся рыцарь
         [TestMethod]
         public void RemoveDeadCreaturesTest()
         {
@@ -68,6 +73,7 @@ namespace CardGame.Tests
             Assert.AreEqual("Рыцарь", player.Board[0].Name);
         }
 
+        // Проверяет сброс флага атаки у существа на столе
         [TestMethod]
         public void ResetAttacksTest()
         {
@@ -80,6 +86,7 @@ namespace CardGame.Tests
             Assert.IsFalse(player.Board[0].HasAttacked);
         }
 
+        // Проверяет, что усиление достаётся первому существу на столе
         [TestMethod]
         public void BuffFirstCreatureOnlyTest()
         {
@@ -94,6 +101,7 @@ namespace CardGame.Tests
             Assert.AreEqual(3, player.Board[1].Attack);
         }
 
+        // Проверяет, что усиление оставляет пустой стол пустым
         [TestMethod]
         public void BuffEmptyBoardDoesNothingTest()
         {

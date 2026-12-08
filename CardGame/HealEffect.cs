@@ -7,6 +7,7 @@ using System.Text.Json.Serialization;
 
 namespace CardGame
 {
+    // Восстанавливает здоровье героя, разыгравшего карту
     public class HealEffect : IEffect
     {
         public int Amount { get; private set; }

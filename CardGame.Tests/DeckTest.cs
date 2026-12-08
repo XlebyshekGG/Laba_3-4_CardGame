@@ -10,6 +10,7 @@ namespace CardGame.Tests
     [TestClass]
     public class DeckTests
     {
+        // Проверяет, что карты берутся по порядку и удаляются из колоды
         [TestMethod]
         public void DrawReturnsTopCardTest()
         {
@@ -28,6 +29,7 @@ namespace CardGame.Tests
             Assert.AreEqual(0, deck.Count);
         }
 
+        // Проверяет, что взятие карты из пустой колоды возвращает null
         [TestMethod]
         public void EmptyDeckReturnsNullTest()
         {
@@ -37,6 +39,7 @@ namespace CardGame.Tests
             Assert.IsTrue(deck.IsEmpty);
         }
 
+        // Проверяет общий размер колоды и число копий выбранных карт после перемешивания
         [TestMethod]
         public void ShuffleKeepsAllCardsTest()
         {

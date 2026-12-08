@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Карта. Хранит название и список эффектов в порядке применения
     public class Card : ICard
     {
         public string Name { get; private set; }
@@ -30,6 +31,7 @@ namespace CardGame
         {
         }
 
+        // Передаём каждому эффекту владельца карты и его противника
         public void Play(IPlayer owner, IPlayer opponent)
         {
             foreach (IEffect effect in Effects)

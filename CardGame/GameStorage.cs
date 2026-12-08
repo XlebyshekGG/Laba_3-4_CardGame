@@ -8,10 +8,12 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Записывает состояние партии в JSON и читает его обратно
     public static class GameStorage
     {
         private static readonly JsonSerializerOptions Options = new JsonSerializerOptions
         {
+            // Отступы и читаемая кириллица упрощают просмотр файла вручную
             WriteIndented = true,
             Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
         };
@@ -52,6 +54,7 @@ namespace CardGame
                 throw new InvalidDataException("Файл сохранения пуст или повреждён.");
             }
 
+            // Проверяем состояние из файла и возвращаем партию с того же места
             game.Validate();
             return game;
         }

@@ -7,6 +7,7 @@ using System.Text.Json.Serialization;
 
 namespace CardGame
 {
+    // Метка типа в JSON помогает восстановить Card там, где объявлен ICard
     [JsonDerivedType(typeof(Card), "card")]
     public interface ICard
     {
@@ -16,6 +17,7 @@ namespace CardGame
         void Play(IPlayer owner, IPlayer opponent);
     }
 
+    // По метке типа JSON различает эффекты внутри списка List<IEffect>.
     [JsonDerivedType(typeof(DamageEffect), "damage")]
     [JsonDerivedType(typeof(HealEffect), "heal")]
     [JsonDerivedType(typeof(BuffEffect), "buff")]
@@ -25,6 +27,7 @@ namespace CardGame
         void Apply(IPlayer owner, IPlayer opponent);
     }
 
+    // Эффектам доступны только эти операции над игроком
     public interface IPlayer
     {
         void TakeDamage(int amount);

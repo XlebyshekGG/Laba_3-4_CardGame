@@ -11,6 +11,7 @@ namespace CardGame.Tests
     [TestClass]
     public class GameStorageTests
     {
+        // Проверяет, что загрузка сохраняет активного игрока, здоровье героя и размеры руки и колоды
         [TestMethod]
         public void SaveAndLoadGameTest()
         {
@@ -37,6 +38,7 @@ namespace CardGame.Tests
             }
         }
 
+        // Проверяет восстановление здоровья существа, флага атаки и типов эффектов карты
         [TestMethod]
         public void EffectsAndCreaturesSurviveSerializationTest()
         {
@@ -69,6 +71,7 @@ namespace CardGame.Tests
             }
         }
 
+        // Проверяет исключение при загрузке несуществующего файла
         [TestMethod]
         public void LoadMissingFileTest()
         {
@@ -77,6 +80,7 @@ namespace CardGame.Tests
             Assert.ThrowsException<FileNotFoundException>(() => GameStorage.Load(path));
         }
 
+        // Проверяет исключение при загрузке файла с ошибкой в JSON
         [TestMethod]
         public void LoadBrokenFileTest()
         {
@@ -93,6 +97,7 @@ namespace CardGame.Tests
             }
         }
 
+        // Проверяет, что загрузка отклоняет сохранение с неверным индексом игрока
         [TestMethod]
         public void LoadInvalidStateTest()
         {

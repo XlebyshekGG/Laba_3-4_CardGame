@@ -10,6 +10,7 @@ namespace CardGame.Tests
     [TestClass]
     public class CreatureTests
     {
+        // Проверяет, что урон уменьшает текущее здоровье существа
         [TestMethod]
         public void TakeDamageTest()
         {
@@ -18,6 +19,7 @@ namespace CardGame.Tests
             Assert.AreEqual(3, creature.Health);
         }
 
+        // Проверяет, что существо с нулевым здоровьем считается погибшим
         [TestMethod]
         public void LethalDamageTest()
         {
@@ -27,6 +29,7 @@ namespace CardGame.Tests
             Assert.IsFalse(creature.IsAlive());
         }
 
+        // Проверяет, что лечение восстанавливает здоровье до максимума
         [TestMethod]
         public void HealTest()
         {
@@ -36,6 +39,7 @@ namespace CardGame.Tests
             Assert.AreEqual(5, creature.Health);
         }
 
+        // Проверяет, что усиление повышает атаку и оба значения здоровья
         [TestMethod]
         public void BuffTest()
         {
@@ -47,6 +51,7 @@ namespace CardGame.Tests
             Assert.AreEqual(4, creature.MaxHealth);
         }
 
+        // Проверяет, что флаг атаки устанавливается и сбрасывается
         [TestMethod]
         public void AttackFlagTest()
         {
@@ -61,6 +66,7 @@ namespace CardGame.Tests
             Assert.IsFalse(creature.HasAttacked);
         }
 
+        // Проверяет исключение при отрицательном уроне
         [TestMethod]
         public void NegativeDamageThrowsTest()
         {
@@ -69,6 +75,7 @@ namespace CardGame.Tests
             Assert.ThrowsException<ArgumentOutOfRangeException>(() => creature.TakeDamage(-1));
         }
 
+        // Проверяет, что нельзя создать существо с нулевым здоровьем или отрицательной атакой
         [TestMethod]
         public void InvalidStatsThrowTest()
         {

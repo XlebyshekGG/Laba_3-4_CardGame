@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Передаёт бонусы к атаке и здоровью первому существу владельца карты
     public class BuffEffect : IEffect
     {
         public int AttackBonus { get; private set; }

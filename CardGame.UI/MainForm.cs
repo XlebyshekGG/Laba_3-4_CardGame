@@ -1,5 +1,6 @@
 namespace CardGame.UI;
 
+// Показывает состояние партии и передаёт действия игрока игровой модели
 public partial class MainForm : Form
 {
     private Game _game = null!;
@@ -17,7 +18,7 @@ public partial class MainForm : Form
         StartNewGame();
     }
 
-    // Клик по карте в руке. Разыграть её
+    // Разыгрывает карту по индексу нажатой кнопки в панели руки
     private void btnHand_Click(object? sender, EventArgs e)
     {
         int index = flpHand.Controls.IndexOf((Control)sender!);
@@ -34,7 +35,7 @@ public partial class MainForm : Form
         AfterAction();
     }
 
-    // Клик по своему существу. Выбрать его для атаки
+    // Выбирает своё существо для атаки или снимает выбор повторным нажатием
     private void btnMy_Click(object? sender, EventArgs e)
     {
         int index = flpMyBoard.Controls.IndexOf((Control)sender!);
@@ -47,7 +48,7 @@ public partial class MainForm : Form
         RefreshView();
     }
 
-    // Клик по существу противника. Атаковать его выбранным существом
+    // Передаёт модели индексы выбранного атакующего и нажатой цели
     private void btnEnemy_Click(object? sender, EventArgs e)
     {
         if (_selected < 0)
@@ -70,6 +71,7 @@ public partial class MainForm : Form
         AfterAction();
     }
 
+    // Передаёт модели команду атаковать героя выбранным существом
     private void btnAttackHero_Click(object? sender, EventArgs e)
     {
         if (_selected < 0)
@@ -90,6 +92,7 @@ public partial class MainForm : Form
         AfterAction();
     }
 
+    // Завершает текущий ход через игровую модель
     private void btnEndTurn_Click(object? sender, EventArgs e)
     {
         try
@@ -109,6 +112,7 @@ public partial class MainForm : Form
         StartNewGame();
     }
 
+    // Предлагает выбрать файл и сохраняет в него текущую партию
     private void btnSave_Click(object? sender, EventArgs e)
     {
         SaveFileDialog dialog = new SaveFileDialog();
@@ -125,6 +129,7 @@ public partial class MainForm : Form
         }
     }
 
+    // Загружает партию из выбранного файла и обновляет форму
     private void btnLoad_Click(object? sender, EventArgs e)
     {
         OpenFileDialog dialog = new OpenFileDialog();
@@ -144,6 +149,7 @@ public partial class MainForm : Form
         }
     }
 
+    // Создаёт двух игроков с перемешанными колодами и запускает партию
     private void StartNewGame()
     {
         Player first = new Player("Игрок 1", new Deck(CardFactory.CreateStartingDeck()));
@@ -161,6 +167,7 @@ public partial class MainForm : Form
         RefreshView();
     }
 
+    // Снимает выбор существа, обновляет форму и показывает итог завершённой партии
     private void AfterAction()
     {
         _selected = -1;
@@ -174,7 +181,7 @@ public partial class MainForm : Form
         MessageBox.Show(text, "Игра окончена");
     }
 
-    //Отображение
+    // Обновляет информацию об игроках, руку и оба стола
     private void RefreshView()
     {
         Player me = _game.CurrentPlayer;
@@ -189,7 +196,7 @@ public partial class MainForm : Form
         ShowCreatures(flpEnemyBoard, enemy.Board, Color.MistyRose, -1);
     }
 
-    // Заполнение готовой кнопки руки. Нужные показываются с текстом, лишние прячутся
+    // Заполняет готовые кнопки картами из руки и скрывает свободные кнопки
     private void ShowHand(List<ICard> hand)
     {
         for (int i = 0; i < flpHand.Controls.Count; i++)
@@ -207,7 +214,7 @@ public partial class MainForm : Form
         }
     }
 
-    // То же самое для стола (и своего, и противника)
+    // Заполняет кнопки существами со стола и выделяет выбранного атакующего
     private void ShowCreatures(FlowLayoutPanel panel, List<Creature> creatures, Color normalColor, int selected)
     {
         for (int i = 0; i < panel.Controls.Count; i++)
@@ -247,6 +254,7 @@ public partial class MainForm : Form
         return text;
     }
 
+    // Превращает параметры эффекта в подпись на карточке
     private string DescribeEffect(IEffect effect)
     {
         if (effect is SummonEffect s) return "Призыв: " + s.Name + "\nАтака " + s.Attack + ", здоровье " + s.Health;

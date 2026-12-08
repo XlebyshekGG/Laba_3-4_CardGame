@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Хранит здоровье героя, колоду, руку и существ одного игрока
     public class Player : IPlayer
     {
         public const int StartHealth = 20;
@@ -36,6 +37,7 @@ namespace CardGame
             Board = new List<Creature>();
         }
 
+        // При загрузке используем сохранённые здоровье, колоду, руку и стол
         [JsonConstructor]
         public Player(string name, int health, int maxHealth, Deck deck,
             List<ICard> hand, List<Creature> board)
@@ -58,6 +60,7 @@ namespace CardGame
             Board = board ?? new List<Creature>();
         }
 
+        // Переносит верхнюю карту в руку или возвращает false, если колода пуста
         public bool DrawCard()
         {
             ICard? card = Deck.Draw();
@@ -70,6 +73,7 @@ namespace CardGame
             return true;
         }
 
+        // Нулевое здоровье означает поражение героя
         public void TakeDamage(int amount)
         {
             if (amount < 0)
@@ -84,6 +88,7 @@ namespace CardGame
             }
         }
 
+        // Лечение ограничено максимальным здоровьем героя
         public void Heal(int amount)
         {
             if (amount < 0)
@@ -108,6 +113,7 @@ namespace CardGame
             Board.Add(creature);
         }
 
+        // Усиливает первое существо, если на столе есть хотя бы одно
         public void BuffFirstCreature(int attackBonus, int healthBonus)
         {
             if (Board.Count == 0)
@@ -120,6 +126,7 @@ namespace CardGame
 
         public void RemoveDeadCreatures()
         {
+            // Идём с конца, чтобы удаление не сдвигало индексы ещё не проверенных существ
             for (int i = Board.Count - 1; i >= 0; i--)
             {
                 if (!Board[i].IsAlive())

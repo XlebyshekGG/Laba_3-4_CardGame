@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Описывает одно существо на столе и его текущее состояние
     public class Creature
     {
         public string Name { get; set; }
@@ -13,8 +14,10 @@ namespace CardGame
         public int Health { get; set; }
         public int MaxHealth { get; set; }
 
+        // Показывает, потратило ли существо свою атаку
         public bool HasAttacked { get; set; }
 
+        // JSON может создать пустой объект и заполнить его свойства из файла
         public Creature()
         {
         }
@@ -31,6 +34,7 @@ namespace CardGame
             Health = health;
             MaxHealth = health;
         }
+        // Снижаем здоровье до нуля, если урон превышает его остаток
         public void TakeDamage(int amount)
         {
             if (amount < 0)
@@ -44,6 +48,7 @@ namespace CardGame
             }
         }
 
+        // Лечение восстанавливает здоровье до установленного максимума
         public void Heal(int amount)
         {
             if (amount < 0)
@@ -57,6 +62,7 @@ namespace CardGame
             }
         }
 
+        // Усиление прибавляет бонус к атаке, текущему и максимальному здоровью
         public void Buff(int attackBonus, int healthBonus)
         {
             if (attackBonus < 0 || healthBonus < 0)

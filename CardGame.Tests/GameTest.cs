@@ -10,6 +10,7 @@ namespace CardGame.Tests
     [TestClass]
     public class GameTests
     {
+        // Проверяет раздачу стартовых карт и дополнительную карту первого игрока
         [TestMethod]
         public void StartDealsCardsTest()
         {
@@ -22,6 +23,7 @@ namespace CardGame.Tests
             Assert.IsNull(game.GetResult());
         }
 
+        // Проверяет, что вторую карту за ход разыграть нельзя
         [TestMethod]
         public void OneCardPerTurnTest()
         {
@@ -35,6 +37,7 @@ namespace CardGame.Tests
             Assert.AreEqual(3, game.Players[0].Hand.Count);
         }
 
+        // Проверяет, что в новом ходу снова можно разыграть карту
         [TestMethod]
         public void CardCanBePlayedNextTurnTest()
         {
@@ -49,6 +52,7 @@ namespace CardGame.Tests
             Assert.IsTrue(game.CardPlayed);
         }
 
+        // Проверяет, что неверный индекс не меняет руку и флаг розыгрыша
         [TestMethod]
         public void WrongHandIndexChangesNothingTest()
         {
@@ -61,6 +65,7 @@ namespace CardGame.Tests
             Assert.IsFalse(game.CardPlayed);
         }
 
+        // Проверяет, что ход переходит второму игроку и тот берёт карту
         [TestMethod]
         public void EndTurnSwitchesPlayerTest()
         {
@@ -73,6 +78,7 @@ namespace CardGame.Tests
             Assert.AreEqual(8, game.Players[1].Deck.Count);
         }
 
+        // Проверяет, что гоблин погибает, а рыцарь остаётся с тремя единицами здоровья
         [TestMethod]
         public void CreaturesDamageEachOtherTest()
         {
@@ -87,6 +93,7 @@ namespace CardGame.Tests
             Assert.AreEqual(3, game.Players[1].Board[0].Health);
         }
 
+        // Проверяет, что рыцарь после боя не может атаковать героя в том же ходу
         [TestMethod]
         public void CreatureAttacksOnlyOnceTest()
         {
@@ -103,6 +110,7 @@ namespace CardGame.Tests
             Assert.AreEqual(Player.StartHealth, game.Players[1].Health);
         }
 
+        // Проверяет, что атака по открытому герою снимает две единицы здоровья
         [TestMethod]
         public void AttackOnPlayerTest()
         {
@@ -116,6 +124,7 @@ namespace CardGame.Tests
             Assert.AreEqual(3, game.Players[1].Hand.Count);
         }
 
+        // Проверяет, что существо на столе противника блокирует атаку по его герою
         [TestMethod]
         public void PlayerWithCreaturesCannotBeAttackedTest()
         {
@@ -129,6 +138,7 @@ namespace CardGame.Tests
             Assert.IsFalse(game.Players[0].Board[0].HasAttacked);
         }
 
+        // Проверяет победу после гибели героя и запрет дальнейших ходов и розыгрышей
         [TestMethod]
         public void GameEndsAfterHeroDeathTest()
         {
@@ -144,6 +154,7 @@ namespace CardGame.Tests
             Assert.ThrowsException<InvalidOperationException>(() => game.PlayCard(0));
         }
 
+        // Проверяет, что два хода подряд без действий заканчивают партию вничью
         [TestMethod]
         public void DrawAfterTwoIdleTurnsTest()
         {
@@ -159,6 +170,7 @@ namespace CardGame.Tests
             Assert.AreEqual("Ничья", game.GetResult());
         }
 
+        // Проверяет, что при неверном индексе атакующего здоровье существ не меняется
         [TestMethod]
         public void WrongCreatureIndexChangesNothingTest()
         {

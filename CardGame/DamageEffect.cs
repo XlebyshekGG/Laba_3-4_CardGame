@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace CardGame
 {
+    // Наносит герою противника заданное количество урона
     public class DamageEffect : IEffect
     {
         public int Amount { get; set; }
